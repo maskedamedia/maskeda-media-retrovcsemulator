@@ -1,5 +1,12 @@
 # RetroVCS Emulator Roadmap
 
+## Phase 2 for Atari 2600 and 5200
+
+The private build adds Stella for Atari 2600 games and a5200 for Atari
+5200 games. Both cores have passed diagnostic cartridge tests. We still
+need to check game compatibility, controller behavior and sound on both
+systems. The current public download supports Atari 7800 games.
+
 ## Completed
 
 - Released a compiled Apple Silicon preview with source and checksums.

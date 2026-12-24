@@ -1,18 +1,28 @@
 # RetroVCS Emulator
 
-Play **Atari 7800** games on Apple Silicon Macs with RetroVCS Emulator.
-Support for the Atari 2600 and 5200 is in private testing for Phase 2.
+## Atari 2600, 5200 and 7800 Games on Mac
+
+| Game catalog | Playback | Mac support |
+| --- | --- | --- |
+| [Atari 2600 games][vcs] | Private testing | Apple Silicon and Intel builds |
+| [Atari 5200 games][super] | Private testing | Apple Silicon and Intel builds |
+| [Atari 7800 games][pro] | Public preview | Apple Silicon |
+
+[vcs]: https://retrogaming.maskedamedia.com/atari/games.html?platform=Atari+2600
+[super]: https://retrogaming.maskedamedia.com/atari/games.html?platform=Atari+5200
+[pro]: https://retrogaming.maskedamedia.com/atari/games.html?platform=Atari+7800
+
+The links open the museum catalogs. Bring your own authorized game files.
+The current public download plays Atari 7800 games only.
 
 [Mac setup and controls](https://retrogaming.maskedamedia.com/emulators/retrovcsemulator.html)
 
-## Atari 7800 Playback
+## Public Preview
 
-RetroVCS Emulator plays Atari 7800 cartridges on Apple Silicon Macs running
-macOS 14 or later. The Swift app uses ProSystem for gameplay. The original
+The preview uses ProSystem and requires macOS 14 or later. The original
 Swift core remains available for tracing and hardware experiments.
 
-RetroVCS Emulator is independent of Atari. Use only cartridges and firmware you
-have permission to use.
+RetroVCS Emulator is independent of Atari.
 
 ## Quick Start
 
