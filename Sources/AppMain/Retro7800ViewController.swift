@@ -98,7 +98,7 @@ final class Retro7800ViewController: NSViewController, RuntimeInputResponder {
     ])
     library.wantsLayer = true
     library.layer?.backgroundColor = NSColor.windowBackgroundColor.cgColor
-    let title = NSTextField(labelWithString: "Retro7800")
+    let title = NSTextField(labelWithString: "RetroVCS Emulator")
     title.font = .systemFont(ofSize: 26, weight: .bold)
     let icon = NSImageView(image: NSApp.applicationIconImage)
     icon.widthAnchor.constraint(equalToConstant: 48).isActive = true
@@ -249,7 +249,7 @@ final class Retro7800ViewController: NSViewController, RuntimeInputResponder {
       showsLibrary = false
       Retro7800Paths.rememberLoadedROM(at: url)
       updatePresentation()
-      view.window?.title = "Retro7800 - \(url.deletingPathExtension().lastPathComponent)"
+      view.window?.title = "RetroVCS Emulator - \(url.deletingPathExtension().lastPathComponent)"
       renderer.display(frame: first.video)
       audioOutput.start(rate: first.sampleRate)
       applySettings()
@@ -356,7 +356,7 @@ final class Retro7800ViewController: NSViewController, RuntimeInputResponder {
 
   @objc func unloadDocument(_ sender: Any?) {
     finishSession()
-    view.window?.title = "Retro7800"
+    view.window?.title = "RetroVCS Emulator"
     held.removeAll()
     statusLabel.stringValue = ""
     refreshLibraryStatus()
@@ -434,7 +434,7 @@ final class Retro7800ViewController: NSViewController, RuntimeInputResponder {
     guard let currentURL else { return }
     paused.toggle()
     view.window?.title =
-      "Retro7800 - \(currentURL.deletingPathExtension().lastPathComponent)"
+      "RetroVCS Emulator - \(currentURL.deletingPathExtension().lastPathComponent)"
       + (paused ? " [Paused]" : "")
     notify(paused ? "Paused" : "Resumed")
   }

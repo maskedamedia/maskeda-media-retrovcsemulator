@@ -101,7 +101,7 @@ struct PreferencesView: View {
       VStack(alignment: .leading, spacing: 6) {
         HStack {
           Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 34, height: 34)
-          Text("Retro7800").font(.headline)
+          Text("RetroVCS Emulator").font(.headline)
         }.padding(.bottom, 14)
         ForEach(sections.indices, id: \.self) { i in
           Button {
@@ -319,7 +319,7 @@ struct PreferencesView: View {
       }
       Section("Build") {
         LabeledContent(
-          "Retro7800",
+          "RetroVCS Emulator",
           value: Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "Development")
         LabeledContent("Playback", value: "ProSystem 8a88014")
       }

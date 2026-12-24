@@ -12,7 +12,7 @@ public enum CartridgeNotice: String {
     case .diagnostic:
       "This diagnostic cartridge produces audio with no picture. Press Esc to return."
     case .debugger:
-      "This debugger produces no picture in Retro7800. Press Esc to return."
+      "This debugger produces no picture in RetroVCS Emulator. Press Esc to return."
     }
   }
 

@@ -1,25 +1,25 @@
 # RetroVCS Emulator
 
-RetroVCS Emulator is the new name for Retro7800. The current public
-preview downloads as Retro7800 and plays **Atari 7800** games on Apple
-Silicon. Atari 2600 and 5200 support is planned for Phase 2.
+Play **Atari 7800** games on Apple Silicon Macs with RetroVCS Emulator.
+Support for the Atari 2600 and 5200 is in private testing for Phase 2.
 
 [Mac setup and controls](https://retrogaming.maskedamedia.com/emulators/retrovcsemulator.html)
 
 ## Atari 7800 Playback
 
-Retro7800 plays Atari 7800 cartridges on Apple Silicon Macs running
+RetroVCS Emulator plays Atari 7800 cartridges on Apple Silicon Macs running
 macOS 14 or later. The Swift app uses ProSystem for gameplay. The original
 Swift core remains available for tracing and hardware experiments.
 
-Retro7800 is independent of Atari. Use only cartridges and firmware you
+RetroVCS Emulator is independent of Atari. Use only cartridges and firmware you
 have permission to use.
 
 ## Quick Start
 
 [Download the latest public build][release] for Apple Silicon.
 Read the [changelog](CHANGELOG.md) for changes in each release.
-Open the DMG, drag Retro7800 into Applications and eject the image.
+Open the DMG, drag the app to Applications and eject the disk image.
+The current public download still uses the filename `Retro7800.app`.
 The preview is ad hoc signed and has not been notarized. Check the
 download against SHA256SUMS.txt. If you trust the download, see
 [Apple's first-launch guidance](https://support.apple.com/en-us/102445).
@@ -39,7 +39,7 @@ open the library. To build a standalone app, see [Build and Run](#build-and-run)
 
 ## Play a Game
 
-Open Retro7800 and choose **Open ROM...** or **Choose Folder...**.
+Choose **Open ROM...** or **Choose Folder...** in RetroVCS Emulator.
 Extract archives first. The app scans subfolders of
 `~/Documents/Retro7800/ROMs` by default. Search by game or folder name
 and double-click a row, or select it and click **Play**.
@@ -134,7 +134,7 @@ The bundle uses a timestamped version and an ad hoc signature.
 
 ## License and Source
 
-Retro7800 and its original artwork are available under the
+RetroVCS Emulator and its original artwork are available under the
 [GNU General Public License version 2 only](LICENSE.txt)
 (`GPL-2.0-only`), without warranty. The ZIP includes matching source.
 Keep it with the app when sharing. See [Distribution](DISTRIBUTION.md)

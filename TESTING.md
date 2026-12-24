@@ -1,4 +1,4 @@
-# Testing Retro7800
+# Testing RetroVCS Emulator
 
 ## Standard Checks
 

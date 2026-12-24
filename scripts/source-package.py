@@ -23,18 +23,21 @@ for folder in ("Sources", "Tests", "Resources", "scripts", "script"):
     for path in (root / folder).rglob("*"):
         if path.is_symlink():
             sys.exit(f"Unexpected symbolic link: {path}")
-        if path.suffix in {
-            ".swift",
-            ".h",
-            ".c",
-            ".plist",
-            ".png",
-            ".sh",
-            ".py",
-            ".txt",
-        }:
-            if str(path.relative_to(root)) not in paths:
-                sys.exit(f"Review before adding to {manifest}: {path}")
+        if (
+            path.suffix
+            in {
+                ".swift",
+                ".h",
+                ".c",
+                ".plist",
+                ".png",
+                ".sh",
+                ".py",
+                ".txt",
+            }
+            and str(path.relative_to(root)) not in paths
+        ):
+            sys.exit(f"Review before adding to {manifest}: {path}")
 
 vendor = root / "Sources/CProSystem/vendor"
 if (root / "LICENSE.txt").read_text() != (vendor / "License.txt").read_text():

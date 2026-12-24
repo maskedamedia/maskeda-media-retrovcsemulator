@@ -126,7 +126,7 @@ final class RuntimeLogController {
       backing: .buffered,
       defer: false
     )
-    window.title = "Retro7800 Logs"
+    window.title = "RetroVCS Emulator Logs"
     window.setFrameAutosaveName("Retro7800Logs")
     window.initialFirstResponder = textView
     window.contentView = contentView

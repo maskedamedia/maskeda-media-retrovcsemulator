@@ -65,7 +65,7 @@ private func runHeadless(options: HeadlessLaunchOptions) throws {
     trace: options.trace
   )
 
-  print("Retro7800 headless run")
+  print("RetroVCS Emulator headless run")
   print("ROM: \(cartridge.title)")
   print("Format: \(formatDescription(cartridge.format))")
   print("ROM bytes: \(cartridge.data.count)")

@@ -9,12 +9,12 @@ Describe what you expected and what you saw or heard.
 
 ## Steps to Reproduce
 
-1. Open Retro7800.
+1. Open RetroVCS Emulator.
 2. Describe the actions that trigger the problem.
 
 ## Setup
 
-- Retro7800 build and macOS version
+- RetroVCS Emulator build and macOS version
 - Mac model and controller
 - Game title, region, revision and file extension if applicable
 - Direct boot or BIOS, video settings and save slot if relevant

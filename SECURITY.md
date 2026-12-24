@@ -10,7 +10,7 @@ images or unredacted logs to public issues.
 
 ## Cartridge and Save Files
 
-Retro7800 runs native code in the app process. Use trusted local
+RetroVCS Emulator runs native code in the app process. Use trusted local
 cartridges and boot ROMs. The app checks image sizes and normalizes
 supported cartridge headers. These checks do not isolate native code.
 A save checksum detects corruption. Anyone who can modify the file can

@@ -1,6 +1,6 @@
 ---
 name: Suggest a feature
-about: Explain what you want to do in Retro7800
+about: Explain what you want to do in RetroVCS Emulator
 ---
 
 # What Would You Like to Do?

@@ -11,7 +11,7 @@ is `8a88014287c7a01cd568067e5a557d0a2b2a051f`.
 - Packaged copy: `Contents/Resources/ProSystem-License.txt`
 
 Greg Stanton's ProSystem files specify GPL version 2 or later.
-Retro7800 distributes the combined work under version 2. Individual
+RetroVCS Emulator distributes the combined work under version 2. Individual
 components retain their own terms. See [full notices](ThirdPartyNotices.txt).
 
 - Ron Fries's PokeySound and TiaSound use the [GNU Library GPL version

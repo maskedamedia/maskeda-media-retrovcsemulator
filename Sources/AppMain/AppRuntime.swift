@@ -87,9 +87,9 @@ final class ApplicationDelegate: NSObject, NSApplicationDelegate {
     let appMenuItem = NSMenuItem()
     mainMenu.addItem(appMenuItem)
 
-    let appMenu = NSMenu(title: "Retro7800")
+    let appMenu = NSMenu(title: "RetroVCS Emulator")
     appMenu.addItem(
-      withTitle: "About Retro7800",
+      withTitle: "About RetroVCS Emulator",
       action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
     if Bundle.main.url(forResource: "ThirdPartyNotices", withExtension: "txt") != nil {
       appMenu.addItem(withTitle: "Licenses…", action: #selector(showLicenses), keyEquivalent: "")
@@ -100,7 +100,7 @@ final class ApplicationDelegate: NSObject, NSApplicationDelegate {
       .target = self
     appMenu.addItem(.separator())
     let quitItem = NSMenuItem(
-      title: "Quit Retro7800",
+      title: "Quit RetroVCS Emulator",
       action: #selector(NSApplication.terminate(_:)),
       keyEquivalent: "q"
     )
@@ -265,7 +265,7 @@ extension ApplicationDelegate: NSMenuDelegate, NSMenuItemValidation, NSWindowDel
             PreferencesView { [weak self] in self?.settingsWindow?.performClose(nil) }))
       window.delegate = self
       window.styleMask = [.titled, .closable]
-      window.title = "Retro7800 Settings"
+      window.title = "RetroVCS Emulator Settings"
       window.isReleasedWhenClosed = false
       window.collectionBehavior.insert(.fullScreenAuxiliary)
       window.center()

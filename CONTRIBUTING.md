@@ -1,4 +1,4 @@
-# Contributing to Retro7800
+# Contributing to RetroVCS Emulator
 
 ## Set Up a Checkout
 

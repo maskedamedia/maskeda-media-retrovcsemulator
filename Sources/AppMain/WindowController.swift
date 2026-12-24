@@ -13,7 +13,7 @@ final class WindowController: NSWindowController {
       backing: .buffered,
       defer: false
     )
-    window.title = "Retro7800"
+    window.title = "RetroVCS Emulator"
     window.minSize = NSSize(width: 640, height: 480)
 
     let viewController = Retro7800ViewController(romURL: romURL)

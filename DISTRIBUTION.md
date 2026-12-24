@@ -1,7 +1,7 @@
 # Distribution Guide
 
-Retro7800 is an independent emulator. Atari has no affiliation with this
-project. The name Atari 7800 identifies the hardware it emulates.
+RetroVCS Emulator is an independent project with no affiliation with Atari.
+The name Atari 7800 identifies the hardware it emulates.
 The project license grants no rights to third-party brands, games,
 firmware, box art or manuals.
 
@@ -27,7 +27,7 @@ after review. The app alone omits the corresponding source. The rest of
 `dist/` may contain private cartridge reports.
 
 - `Retro7800.app` contains the executable, icon and notices. Choose
-  **Retro7800 > Licenses…** to reveal the license files in Finder.
+  **Licenses…** from the app menu to reveal the license files in Finder.
 - `Retro7800-source/` includes the Swift and C code, headers, tests,
   build scripts, icon generator and licenses. Run `make package` there
   to rebuild and relink a modified version. No Git history is needed.

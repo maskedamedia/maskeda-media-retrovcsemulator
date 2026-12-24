@@ -20,7 +20,7 @@ errors = []
 readme = Path("README.md").read_text()
 docs = sorted(p for p in files if p.suffix == ".md" and p.parent == Path("."))
 index = [p.name for p in docs if p.name != "README.md"]
-links = re.findall(r"^- \[([^]]+\.md)\]\(", readme, re.M)
+links = re.findall(r"^- \[([^]]+\.md)\]\(", readme, re.MULTILINE)
 if index != links:
     errors.append("Update the alphabetical README document index")
 
