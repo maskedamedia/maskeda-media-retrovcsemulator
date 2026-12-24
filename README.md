@@ -1,4 +1,12 @@
-# Retro7800
+# RetroVCS Emulator
+
+RetroVCS Emulator is the new name for Retro7800. The current public
+preview downloads as Retro7800 and plays **Atari 7800** games on Apple
+Silicon. Atari 2600 and 5200 support is planned for Phase 2.
+
+[Mac setup and controls](https://retrogaming.maskedamedia.com/emulators/retrovcsemulator.html)
+
+## Atari 7800 Playback
 
 Retro7800 plays Atari 7800 cartridges on Apple Silicon Macs running
 macOS 14 or later. The Swift app uses ProSystem for gameplay. The original
@@ -17,7 +25,7 @@ download against SHA256SUMS.txt. If you trust the download, see
 [Apple's first-launch guidance](https://support.apple.com/en-us/102445).
 Never override a malware warning.
 
-[release]: https://github.com/maskedamedia/maskeda-media-retrogaming-7800/releases
+[release]: https://github.com/maskedamedia/maskeda-media-retrovcsemulator/releases
 
 To run this source tree, install Xcode with Swift 6.2 or
 later, open Terminal in the extracted folder and run the following.

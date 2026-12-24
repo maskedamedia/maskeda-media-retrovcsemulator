@@ -2,7 +2,7 @@
 
 ## Retro7800 20261214194044 (Public Preview)
 
-[Release downloads](https://github.com/maskedamedia/maskeda-media-retrogaming-7800/releases/tag/20261214194044)
+[Release downloads](https://github.com/maskedamedia/maskeda-media-retrovcsemulator/releases/tag/20261214194044)
 
 - Space now fires Player 1's first button by default, just like Z.
   Return, keypad Enter and Command-R still send console Reset.
