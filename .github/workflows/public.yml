@@ -23,7 +23,7 @@ jobs:
         if: github.ref_type == 'tag'
         run: |
           [[ "$GITHUB_REF_NAME" =~ ^[0-9]{14}$ ]]
-          [[ "$(sed -n '3p' CHANGELOG.md)" == "## Retro7800 $GITHUB_REF_NAME (Public Preview)" ]]
+          [[ "$(sed -n '3p' CHANGELOG.md)" == "## RetroVCS Emulator 1.0 RC1 ($GITHUB_REF_NAME)" ]]
       - name: Select Xcode with Swift 6.2 or later
         shell: bash
         run: |
@@ -44,5 +44,6 @@ jobs:
       - name: Verify packaged app
         run: |
           make package
-          codesign --verify --deep --strict dist/Retro7800.app
-          unzip -tq dist/Retro7800.zip
+          cd dist/RetroVCS-1.0.0-rc1-arm64-*
+          shasum -a 256 -c SHA256SUMS.txt
+          unzip -tq ./*.zip

@@ -1,19 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-app="$PWD/dist/Retro7800.app"
-binary="$app/Contents/MacOS/Retro7800"
 mode="${1:-run}"
 case "$mode" in
   run|--debug|--verify|--logs|--telemetry) ;;
   *) echo "Usage: $0 [--debug|--verify|--logs|--telemetry]" >&2; exit 2 ;;
 esac
-while read -r pid command; do
-  if [[ "$command" == "$binary" || "$command" == "$binary "* ]]; then
-    kill "$pid"
-  fi
-done < <(ps -axo pid=,command=)
+export BUILD_TIMESTAMP
+BUILD_TIMESTAMP=$(date +%Y%m%d%H%M%S)
 make package
+folder="dist/RetroVCS-1.0.0-rc1-arm64-$BUILD_TIMESTAMP"
+ditto -x -k "$folder/RetroVCS-1.0.0-rc1-arm64-$BUILD_TIMESTAMP.zip" "$folder/local"
+app="$PWD/$folder/local/RetroVCS Emulator.app"
+binary="$app/Contents/MacOS/Retro7800"
 if [[ "$mode" == --debug ]]; then exec lldb "$binary"; fi
 open -n "$app"
 case "$mode" in

@@ -178,30 +178,22 @@ void memory_Write(uint16_t address, uint8_t data)
       cartridge_Write(address, data);
 }
 
+// Retro7800, 2026-12-15: bulk-copy bank data and page flags.
+#include <string.h>
 void memory_WriteROM(uint16_t address, uint16_t size, const uint8_t* data)
 {
-   uint32_t index;
-
-   if((address + size) <= MEMORY_SIZE && data != NULL)
+   if ((address + size) <= MEMORY_SIZE && data != NULL)
    {
-      for(index = 0; index < size; index++)
-      {
-         memory_ram[address + index] = data[index];
-         memory_rom[address + index] = 1;
-      }
+      memmove(memory_ram + address, data, size);
+      memset(memory_rom + address, 1, size);
    }
 }
 
 void memory_ClearROM(uint16_t address, uint16_t size)
 {
-   uint32_t index;
-
-   if((address + size) <= MEMORY_SIZE)
+   if ((address + size) <= MEMORY_SIZE)
    {
-      for(index = 0; index < size; index++)
-      {
-         memory_ram[address + index] = 0;
-         memory_rom[address + index] = 0;
-      }
+      memset(memory_ram + address, 0, size);
+      memset(memory_rom + address, 0, size);
    }
 }

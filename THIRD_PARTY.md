@@ -1,5 +1,16 @@
 # Third-Party Software
 
+## RC1 Playback Libraries
+
+The distribution includes Stella for 2600, a5200 for 5200 and FCEUmm
+for NES. See [pinned revisions and hashes](scripts/rc-kit.py),
+[local changes](scripts/build-cores.sh) and [source inputs](RCInputs).
+The build filters the Stella input to omit unrelated media. The 5200
+uses Avery Lee's Altirra replacement OS with its permission notice.
+The app includes the GPL v2 texts, FCEUmm authors, NTSC LGPL v2.1
+and additional notices. Keep the generated ThirdPartyNotices.txt and
+source when sharing the binaries. See [rebuilding](RC1.md).
+
 ## ProSystem for libretro
 
 The macOS build uses a subset of [ProSystem for libretro][upstream],

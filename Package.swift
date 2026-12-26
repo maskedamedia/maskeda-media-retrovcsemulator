@@ -24,7 +24,8 @@ let package = Package(
         .headerSearchPath("vendor/core"),
         .headerSearchPath("vendor/libretro-common/include"),
         .define("__LIBRETRO__"),
-      ]
+      ],
+      linkerSettings: [.linkedLibrary("z")]
     ),
     .target(
       name: "EmulatorCore",

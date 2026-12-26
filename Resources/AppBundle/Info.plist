@@ -9,7 +9,7 @@
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.maskeda.retrogaming7800</string>
+	<string>com.maskeda.retrovcs.rc1</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -17,18 +17,20 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0</string>
+	<string>1.0.0</string>
 	<key>CFBundleVersion</key>
 	<string>0</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.entertainment</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
-	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 Retro7800 contributors. GPL-2.0-only. No warranty. Includes PokeySound and TiaSound © 1997 Ron Fries. See Licenses.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Retro7800 contributors. GPL-2.0-only. No warranty. Includes PokeySound and TiaSound © 1997 Ron Fries. See Licenses.</string>
 	<key>NSSupportsAutomaticGraphicsSwitching</key>
 	<true/>
+	<key>Retro7800ReleaseChannel</key>
+	<string>RC</string>
 </dict>
 </plist>

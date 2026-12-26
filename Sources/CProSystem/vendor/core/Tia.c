@@ -40,6 +40,8 @@
  * ----------------------------------------------------------------------------
  */
 #include "Tia.h"
+/* RetroVCS Emulator, December 2026. Scale only the audible output. */
+extern unsigned player_channel_gain(unsigned channel);
 #define TIA_POLY4_SIZE 15
 #define TIA_POLY5_SIZE 31
 #define TIA_POLY9_SIZE 511
@@ -200,7 +202,8 @@ void tia_Process(uint32_t length)
          tia_counter[1] = tia_counterMax[1];
          tia_ProcessChannel(1);
       }
-      tia_buffer[tia_soundCntr++] = tia_volume[0] + tia_volume[1];
+      tia_buffer[tia_soundCntr++] = (tia_volume[0] * player_channel_gain(4)
+         + tia_volume[1] * player_channel_gain(5) + 128) >> 8;
       if(tia_soundCntr >= tia_size)
          tia_soundCntr = 0;
    }

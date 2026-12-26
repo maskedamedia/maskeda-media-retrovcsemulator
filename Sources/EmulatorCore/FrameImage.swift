@@ -27,3 +27,18 @@ extension VideoFrame {
     return buffer as Data
   }
 }
+
+/// Both rectangles use backing pixels. Keep the extra pixel on the far edge
+/// when an odd margin cannot be split evenly.
+public func fittedPicture(_ source: CGSize, in bounds: CGRect, integer: Bool) -> CGRect {
+  guard source.width > 0, source.height > 0, bounds.width > 0, bounds.height > 0 else {
+    return .zero
+  }
+  let fit = min(bounds.width / source.width, bounds.height / source.height)
+  let scale = integer && fit >= 1 ? floor(fit) : fit
+  let width = min(bounds.width, max(1, (source.width * scale).rounded()))
+  let height = min(bounds.height, max(1, (source.height * scale).rounded()))
+  return CGRect(
+    x: floor(bounds.midX - width / 2), y: floor(bounds.midY - height / 2),
+    width: width, height: height)
+}

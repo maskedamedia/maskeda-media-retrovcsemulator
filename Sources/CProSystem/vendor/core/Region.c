@@ -182,6 +182,12 @@ static const uint8_t REGION_PALETTE_PAL[ ] = {
   0xd6,0xe1,0x49,0xe4,0xf0,0x4e,0xf2,0xff,0x53,0xf2,0xff,0x53,
 };
 
+/* RetroVCS Emulator, December 2026. Select colors without changing timing. */
+const uint8_t *player_region_colors(bool pal)
+{
+   return pal ? REGION_PALETTE_PAL : REGION_PALETTE_NTSC;
+}
+
 void region_Reset(void)
 {
    if(region_type == REGION_PAL || (region_type == REGION_AUTO && cartridge_region == REGION_PAL))

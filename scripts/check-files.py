@@ -46,6 +46,7 @@ for path in files:
         ".toml",
         ".json",
         ".png",
+        ".tgz",
         ".plist",
         ".txt",
         "Makefile",
@@ -57,7 +58,9 @@ for path in files:
     data = path.read_bytes()
     if not data:
         errors.append(f"Empty file: {path}")
-    if kind != ".png":
+    if kind == ".tgz" and path.parent != Path("RCInputs"):
+        errors.append(f"Unexpected archive: {path}")
+    if kind not in {".png", ".tgz"}:
         text = data.decode("utf-8")
         if "\x00" in text:
             errors.append(f"NUL in text: {path}")

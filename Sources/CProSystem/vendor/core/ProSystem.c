@@ -418,3 +418,7 @@ void save_uint32_to_buffer(char* buffer, uint32_t* size, uint32_t data)
    for (i = 0; i < 8; i++)
       buffer[index++] = (data >> (shiftby -= 4)) & 0xF;
 }
+
+// Retro7800, 2026-12-15: preserve residual cycles between frames.
+uint32_t player_cycle_read(void) { return prosystem_cycles; }
+void player_cycle_write(uint32_t cycles) { prosystem_cycles = cycles; }

@@ -76,6 +76,8 @@ uint8_t pokey_audf[4];
 uint8_t pokey_audc[4];
 uint8_t pokey_audctl;
 uint8_t pokey_output[4];
+/* RetroVCS Emulator, December 2026. Output gain leaves the chip state intact. */
+extern unsigned player_channel_gain(unsigned channel);
 uint8_t pokey_outVol[4];
 static uint8_t pokey_poly04[POKEY_POLY4_SIZE];
 static uint8_t pokey_poly05[POKEY_POLY5_SIZE];
@@ -357,7 +359,7 @@ void pokey_Process(uint32_t length)
    while(length)
    {
       uint8_t channel;
-      uint8_t currentValue;
+      unsigned currentValue;
       uint8_t nextEvent = POKEY_SAMPLE;
       uint32_t eventMin = *sampleCntrPtr;
 
@@ -449,9 +451,10 @@ void pokey_Process(uint32_t length)
          currentValue = 0;
 
          for(channel = POKEY_CHANNEL1; channel <= POKEY_CHANNEL4; channel++)
-            currentValue += pokey_outVol[channel];
+            currentValue += (4 * pokey_outVol[channel] + 2) * player_channel_gain(channel);
 
-         currentValue = (currentValue << 2) + 8;
+         /* Include each channel's share of the original +8 bias in its gain. */
+         currentValue = (currentValue + 128) >> 8;
          *buffer++ = currentValue;
          length--;
       }

@@ -1,21 +1,15 @@
-APP ?= Retro7800
+.PHONY: package rc1
+package rc1:
+	bash scripts/package-rc.sh
 
-.PHONY: qa build build-release run package clean
-
-build:
-	swift build
-
-build-release:
-	swift build -c release
-
-run:
-	swift run $(APP) $(ARGS)
-
-package:
-	bash scripts/package-app.sh
-
-clean:
-	rm -rf .build dist
-
+.PHONY: qa build build-release run clean
 qa:
 	bash scripts/qa.sh
+build:
+	swift build
+build-release:
+	swift build -c release
+run:
+	bash script/build_and_run.sh
+clean:
+	swift package clean

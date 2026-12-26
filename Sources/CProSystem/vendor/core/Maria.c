@@ -341,3 +341,29 @@ void maria_Clear(void)
    for(index = 0; index < MARIA_SURFACE_SIZE; index++)
       maria_surface[index] = 0;
 }
+
+// Retro7800, 2026-12-15: display-list state carried across a frame boundary.
+void player_maria_state(uint8_t *data, bool restore)
+{
+   unsigned i;
+   if (restore)
+   {
+      for (i = 0; i < MARIA_LINERAM_SIZE; i++) maria_lineRAM[i] = data[i];
+      maria_dpp.b.l = data[160];
+      maria_dpp.b.h = data[161];
+      maria_offset = (int8_t)data[162];
+      maria_h08 = data[163] & 32;
+      maria_h16 = data[164] & 64;
+      maria_wmode = data[165] & 128;
+   }
+   else
+   {
+      for (i = 0; i < MARIA_LINERAM_SIZE; i++) data[i] = maria_lineRAM[i];
+      data[160] = maria_dpp.b.l;
+      data[161] = maria_dpp.b.h;
+      data[162] = (uint8_t)maria_offset;
+      data[163] = maria_h08;
+      data[164] = maria_h16;
+      data[165] = maria_wmode;
+   }
+}

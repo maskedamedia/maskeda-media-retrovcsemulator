@@ -248,3 +248,24 @@ void riot_UpdateTimer(uint8_t cycles)
       }
    }
 }
+
+// Retro7800, 2026-12-15: expose frame-boundary state for deterministic resumes.
+void player_riot_read(int32_t *s)
+{
+   s[0] = riot_timing;
+   s[1] = riot_elapsed;
+   s[2] = riot_currentTime;
+   s[3] = riot_clocks;
+   s[4] = riot_dra;
+   s[5] = riot_drb;
+}
+
+void player_riot_write(const int32_t *s)
+{
+   riot_timing = s[0] != 0;
+   riot_elapsed = s[1] != 0;
+   riot_currentTime = s[2];
+   riot_clocks = (uint16_t)s[3];
+   riot_dra = (uint8_t)s[4];
+   riot_drb = (uint8_t)s[5];
+}

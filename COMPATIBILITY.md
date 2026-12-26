@@ -1,5 +1,13 @@
 # Cartridge Compatibility
 
+RC1 accepts local .a26, .a52, .a78 and iNES .nes cartridges.
+See [installation and limits](RC1.md) and [testing](TESTING.md).
+Use a USB adapter compatible with your legacy controller or a
+Mac-compatible modern gamepad. Try the keyboard before changing
+controller mappings. Physical reconnection remains unverified.
+
+## Earlier Atari 7800 Preview
+
 On December 14, 2026, we checked 146 local cartridge images. Each ran
 for 360 frames with scripted reset, movement and fire inputs. Of those,
 141 produced changing video. Motion alone cannot tell us whether a game

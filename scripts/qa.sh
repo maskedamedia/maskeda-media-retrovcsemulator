@@ -25,6 +25,7 @@ else
 fi
 python3 scripts/check-files.py "$work/files" < "$work/list"
 python3 scripts/source-package.py
+python3 scripts/rc-kit.py stage "$work/offline"
 gitleaks dir --redact --no-banner "$work/files"
 npm audit --audit-level=low
 

@@ -2,8 +2,12 @@
 
 ## Scope
 
-This repository hosts a native Apple Silicon macOS Atari 7800 emulator
+This repository hosts an Apple silicon Mac emulator for four consoles
 implemented primarily in Swift with a native macOS presentation layer.
+
+The app links ProSystem for 7800 playback. Its C adapter loads the
+bundled Stella, a5200 and FCEUmm libraries for 2600, 5200 and NES.
+The remaining ProSystem-specific notes describe the 7800 path.
 
 ## Source Layout
 

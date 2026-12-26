@@ -40,13 +40,6 @@ ruff format scripts/check-library.py
 
 ## Review and Release
 
-Group features into planned releases. A fix can ship separately when
-users need it sooner. Routine commits and test builds stay unversioned
-on GitHub Releases. Each published release needs a public changelog
-entry, matching source and verified downloads.
-
-Record the test commands, results and any hardware you could not verify.
-Keep local builds in `dist/`.
-
-Add new build inputs to `scripts/source-files.txt` in sorted order.
-Review [distribution](DISTRIBUTION.md) before sharing builds.
+Group features into planned releases. Update [the changelog](CHANGELOG.md)
+for every release. Keep the public tag aligned with the build number.
+Follow [distribution guidance](DISTRIBUTION.md).

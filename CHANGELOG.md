@@ -1,5 +1,15 @@
 # Changelog
 
+## RetroVCS Emulator 1.0 RC1 (20261226143816)
+
+[Release downloads](https://github.com/maskedamedia/maskeda-media-retrovcsemulator/releases/tag/20261226143816)
+
+- Added Atari 2600, Atari 5200 and NES alongside Atari 7800.
+- Added separate mixers, picture options and controller profiles.
+- Added local cover management and offline build sources.
+- Developer ID signed for Apple silicon. No secure timestamp or
+  notarization. See the [installation guide](RC1.md).
+
 ## Retro7800 20261214194044 (Public Preview)
 
 [Release downloads](https://github.com/maskedamedia/maskeda-media-retrovcsemulator/releases/tag/20261214194044)
@@ -34,9 +44,7 @@ video and sound.
 
 The app has an ad hoc signature and is not notarized. macOS may block
 the first launch. Verify the download against **SHA256SUMS.txt**.
-Only if you trust the app, follow [Apple's instructions][apple] for
-**System Settings > Privacy & Security > Open Anyway**. Do not override
-a malware warning.
+If macOS blocks launch, leave security settings enabled.
 
 ### Compatibility and Source
 
@@ -49,5 +57,3 @@ Each app download includes matching source and licenses. You can also
 download **Retro7800-source.zip** separately. Retro7800 is independent
 of Atari. The combined program uses GPL-2.0-only. See LICENSE.txt and
 ThirdPartyNotices.txt for component terms.
-
-[apple]: https://support.apple.com/en-us/102445

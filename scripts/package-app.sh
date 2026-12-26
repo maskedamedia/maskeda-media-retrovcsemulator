@@ -22,8 +22,14 @@ stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 python3 "${ROOT_DIR}/scripts/source-package.py" "$stage/Retro7800-source"
 
-swift build -c "${BUILD_CONFIG}" --package-path "${ROOT_DIR}"
-BIN_DIR="$(swift build -c "${BUILD_CONFIG}" --package-path "${ROOT_DIR}" --show-bin-path)"
+flags=(--arch arm64 --arch x86_64 -c "$BUILD_CONFIG" --package-path "$ROOT_DIR")
+if [[ ${RC1:-0} == 1 ]]; then
+  flags=(--arch arm64 -c release --package-path "$ROOT_DIR" -Xswiftc -warnings-as-errors
+    -Xswiftc -file-prefix-map -Xswiftc "$ROOT_DIR=." -Xcc "-ffile-prefix-map=$ROOT_DIR=.")
+  if [[ ${RC_NETWORK_DENIED:-0} == 1 ]]; then flags+=(--disable-sandbox); fi
+fi
+swift build "${flags[@]}"
+BIN_DIR="$(swift build "${flags[@]}" --show-bin-path)"
 BINARY_PATH="${BIN_DIR}/${EXECUTABLE_NAME}"
 
 if [[ ! -x "${BINARY_PATH}" ]]; then
@@ -36,8 +42,11 @@ mkdir -p "${MACOS_DIR}" "${RESOURCES_DIR}"
 
 cp "${INFO_PLIST_SOURCE}" "${CONTENTS_DIR}/Info.plist"
 plutil -replace CFBundleVersion -string "${BUILD_TIMESTAMP}" "${CONTENTS_DIR}/Info.plist"
-plutil -replace CFBundleShortVersionString -string "${BUILD_TIMESTAMP}" "${CONTENTS_DIR}/Info.plist"
+version=$(plutil -extract CFBundleShortVersionString raw "$INFO_PLIST_SOURCE")
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
 cp "${BINARY_PATH}" "${MACOS_DIR}/${EXECUTABLE_NAME}"
+cp "${ROOT_DIR}/Resources/AppBundle/ConsoleHardware.png" "${RESOURCES_DIR}/"
+cp "${ROOT_DIR}/Resources/AppBundle/ConsoleDecks.png" "${RESOURCES_DIR}/"
 cp "${ROOT_DIR}/README.md" "${RESOURCES_DIR}/README.md"
 cp "${ROOT_DIR}/Sources/CProSystem/vendor/License.txt" "${RESOURCES_DIR}/ProSystem-License.txt"
 
@@ -63,7 +72,17 @@ fi
 if [[ "$BUILD_CONFIG" == release ]]; then
   xcrun strip -S "${MACOS_DIR}/${EXECUTABLE_NAME}"
 fi
+binary="${MACOS_DIR}/${EXECUTABLE_NAME}"
+if [[ ${RC1:-0} == 1 ]]; then
+  bash "$ROOT_DIR/scripts/rc-bundle.sh" "$APP_DIR"
+  exit
+fi
+for cpu in arm64 x86_64; do
+  lipo "$binary" -verify_arch "$cpu"
+  xcrun vtool -arch "$cpu" -show-build "$binary" | grep -Eq 'minos 14[.]0$'
+done
 codesign --force --sign - "${APP_DIR}"
+codesign --verify --strict --all-architectures "${APP_DIR}"
 "${MACOS_DIR}/${EXECUTABLE_NAME}" --check-window
 
 cp "${ROOT_DIR}/LICENSE.txt" "${ROOT_DIR}/ThirdPartyNotices.txt" "$stage/"
@@ -80,4 +99,4 @@ cp "${ROOT_DIR}/LICENSE.txt" "${ROOT_DIR}/ThirdPartyNotices.txt" "$stage/"
 
 echo "app bundle: ${APP_DIR}"
 echo "zip archive: ${DIST_DIR}/${APP_NAME}.zip"
-echo "bundle version: ${BUILD_TIMESTAMP}"
+echo "version: $version, build: ${BUILD_TIMESTAMP}"

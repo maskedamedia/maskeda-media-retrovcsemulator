@@ -737,3 +737,16 @@ void retro_run(void)
 
    sound_Store();
 }
+
+// Retro7800, 2026-12-15: optional display-only RGB table. Leave the source palette intact.
+void player_palette(const uint8_t *rgb, size_t count)
+{
+   if (!rgb || count != 768)
+   {
+      display_ResetPalette();
+      return;
+   }
+   for (unsigned i = 0; i < 256; ++i)
+      display_palette32[i] = ((uint32_t)rgb[i*3] << 16) |
+         ((uint32_t)rgb[i*3+1] << 8) | rgb[i*3+2];
+}

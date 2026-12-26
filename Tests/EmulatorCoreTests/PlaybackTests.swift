@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import Testing
 
@@ -74,6 +75,19 @@ import Testing
   try Playback.restore(saved)
   #expect(try Playback.snapshot() == saved)
   #expect(try Playback.advance().video.frameNumber == 2)
+  // Old saves have the same header length, no timing block or display surface.
+  let payloadStart = ram - 61
+  let headerEnd = payloadStart - 328 - 93440
+  var legacy = Data(saved.prefix(headerEnd))
+  legacy.replaceSubrange(0..<9, with: "R7800-v1-".utf8)
+  legacy.append(saved[payloadStart..<(saved.count - 32)])
+  legacy.append(contentsOf: SHA256.hash(data: legacy))
+  try Playback.restore(legacy)
+  #expect(try Playback.advance().video.frameNumber == 2)
+  var invalid = Data(saved.dropLast(32))
+  invalid[headerEnd + 32] = 255
+  invalid.append(contentsOf: SHA256.hash(data: invalid))
+  #expect(throws: Playback.StateError.self) { try Playback.restore(invalid) }
   var damaged = saved
   damaged[ram] ^= 1
   #expect(throws: Playback.StateError.self) { try Playback.restore(damaged) }
@@ -100,11 +114,17 @@ import Testing
       _ = try Playback.advance(.init(button1: i > 160, start1: (110..<118).contains(i)))
     }
     let state = try Playback.snapshot()
-    _ = try Playback.advance(.init(left: true))
+    let input = RuntimeInputState(left: true)
+    let forecast = try Playback.predict(input, second: .init(), leftB: false, rightB: false)
+    let played = try Playback.advance(input)
+    if let forecast { #expect(forecast.pixels == played.video.pixels) }
     try Playback.restore(state)
     let loaded = try Playback.snapshot()
     #expect(loaded.elementsEqual(state), "State mismatch for \(url.lastPathComponent)")
-    #expect(try Playback.advance().video.frameNumber == 181)
+    let replay = try Playback.advance(input)
+    #expect(replay.video.frameNumber == 181)
+    #expect(replay.video.pixels == played.video.pixels)
+    #expect(replay.stereo == played.stereo)
     total += 1
   }
   #expect(total > 0)
@@ -131,4 +151,38 @@ import Testing
   #expect(
     CartridgeNotice.match("dac2d8848b4776f2f660107ef1d52a6b6816dbd827277c4405785094ac405574")
       == .debugger)
+}
+
+@Test(.enabled(if: ProcessInfo.processInfo.environment["RETRO7800_EXTENDED_ROMS"] != nil))
+@MainActor func extendedPlaybackContinuity() throws {
+  let path = try #require(ProcessInfo.processInfo.environment["RETRO7800_EXTENDED_ROMS"])
+  let files = try #require(
+    FileManager.default.enumerator(at: URL(fileURLWithPath: path), includingPropertiesForKeys: nil))
+  var compared = 0
+  for case let url as URL in files where url.pathExtension.lowercased() == "a78" {
+    try Playback.open(url)
+    defer { Playback.close() }
+    for tick in 0..<360 {
+      let first = RuntimeInputState(
+        right: tick > 200, button1: tick > 165 && tick % 12 < 6, start1: (120..<128).contains(tick))
+      guard tick.isMultiple(of: 30) else {
+        _ = try Playback.advance(first)
+        continue
+      }
+      let before = try Playback.snapshot()
+      let live = try Playback.advance(first)
+      let after = try Playback.snapshot()
+      try Playback.restore(before)
+      let replay = try Playback.advance(first)
+      let restored = try Playback.snapshot()
+      let context = "\(url.lastPathComponent) at frame \(tick)"
+      #expect(
+        live.video.pixels.elementsEqual(replay.video.pixels), "Picture mismatch for \(context)")
+      #expect(live.stereo.elementsEqual(replay.stereo), "Audio mismatch for \(context)")
+      #expect(after.elementsEqual(restored), "Machine state mismatch for \(context)")
+      compared += 1
+    }
+  }
+  #expect(compared > 0)
+  print("Playback comparisons: \(compared)")
 }

@@ -4,10 +4,27 @@ import Foundation
 
 do {
   let arguments = Array(CommandLine.arguments.dropFirst())
-  if arguments == ["--check-window"] {
+  if arguments.first == "--computer" || arguments.first == "--check-computer"
+    || arguments.first == "--check-disk-write"
+    || ComputerPlayer.probes.contains(arguments.first ?? "")
+  {
+    try ComputerPlayer.run(arguments)
+  } else if arguments == ["--check-library"] {
+    try LibraryAcceptance.check(UUID(), phase: "write")
+  } else if arguments.count == 3, arguments[0] == "--verify-library",
+    let id = UUID(uuidString: arguments[1]), ["assigned", "removed"].contains(arguments[2])
+  {
+    try LibraryAcceptance.check(id, phase: arguments[2])
+  } else if arguments == ["--check-consoles"] {
+    try ConsoleCheck.run()
+  } else if arguments.first == "--title-pictures" {
+    for path in arguments.dropFirst() {
+      do { try TitlePictures.capture(path) } catch { continue }
+    }
+  } else if arguments == ["--check-window"] {
     // Exercise AppKit layout without reopening a game or touching the user's library.
     UserDefaults.standard.setVolatileDomain(
-      ["romDirectoryPath": "/dev/null", "selectedROMPath": ""],
+      ["romDirectoryPath": "/dev/null", "selectedROMPath": "", "library.folders": [String]()],
       forName: UserDefaults.argumentDomain)
     NSApplication.shared.setActivationPolicy(.accessory)
     let controller = WindowController(romURL: nil)
@@ -17,11 +34,48 @@ do {
     for size in [window.minSize, NSSize(width: 980, height: 720)] {
       window.setContentSize(size)
       game.view.layoutSubtreeIfNeeded()
-      guard game.view.bounds.width > 0, !game.isPlaying else {
+      guard game.checkLibraryLayout(), !game.isPlaying else {
         throw CocoaError(.coderInvalidValue)
       }
     }
+    if Bundle.main.bundleURL.pathExtension == "app" && !ControllerPrint.complete {
+      throw CocoaError(.fileReadCorruptFile)
+    }
+    if Bundle.main.bundleIdentifier == "com.maskeda.retrovcs.segapreview" {
+      guard ApplicationDelegate(romURL: nil).checkSegaMenu() else {
+        throw CocoaError(.coderInvalidValue)
+      }
+      print("Sega, handheld and Atari computer menu entries passed")
+    }
+    if Bundle.main.bundleIdentifier == "com.maskeda.retrovcs.rc1" {
+      try ConsoleCheck.releaseCheck(game)
+    }
     print("Library window layout passed")
+  } else if arguments.first == "--verify-replay" {
+    guard arguments.count == 3, let length = Int(arguments[2]) else {
+      throw Playback.Failure.invalidImage
+    }
+    try ReplayCheck.run(URL(fileURLWithPath: arguments[1]), length: length)
+  } else if arguments.first == "--observe-rom" {
+    guard arguments.count == 3, let length = Int(arguments[2]), (1...18000).contains(length) else {
+      throw Playback.Failure.invalidImage
+    }
+    try Playback.open(URL(fileURLWithPath: arguments[1]))
+    defer { Playback.close() }
+    var meter = SignalLevels()
+    var firstSound: Int?
+    var changes = 0
+    var last: VideoFrame?
+    for i in 1...length {
+      let frame = try Playback.advance()
+      if let last, last.pixels != frame.video.pixels { changes += 1 }
+      last = frame.video
+      meter.add(frame.stereo)
+      if firstSound == nil && meter.peak > 0 { firstSound = i }
+    }
+    print(
+      "system=\(Playback.system.rawValue) frames=\(length) changes=\(changes) firstAudio=\(firstSound.map(String.init) ?? "none") peak=\(meter.peak) rms=\(meter.rms) fullScale=\(meter.fullScale)"
+    )
   } else if arguments.first == "--check-rom" {
     guard arguments.count == 2 || arguments.count == 3 else { throw Playback.Failure.invalidImage }
     try Playback.open(URL(fileURLWithPath: arguments[1]))
@@ -41,9 +95,15 @@ do {
     if arguments.count == 3 {
       try writeFrameDump(last.video, to: URL(fileURLWithPath: arguments[2]))
     }
+    var sharp = Options()
+    sharp.applySharp(for: Playback.system)
+    let source = CGSize(width: last.video.width, height: last.video.height)
+    let rect = sharp.pictureRect(source: source, in: CGRect(x: 0, y: 0, width: 1280, height: 720))
+    let geometry =
+      "source=\(last.video.width)x\(last.video.height) sharp720=\(Int(rect.width))x\(Int(rect.height))"
     let status = changes > 0 ? "moving" : Playback.notice?.rawValue ?? "static"
     print(
-      "status=\(status) fps=\(last.fps) changes=\(changes) audioFrames=\(sound) rate=\(last.sampleRate)"
+      "status=\(status) system=\(Playback.system.rawValue) fps=\(last.fps) changes=\(changes) audioFrames=\(sound) rate=\(last.sampleRate) \(geometry)"
     )
   } else if let options = try CLIArgumentsParser.parseHeadless(arguments) {
     try runHeadless(options: options)
